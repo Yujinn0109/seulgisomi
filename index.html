@@ -467,6 +467,7 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
       <option value="체리시">체리시</option>
       <option value="헤이디">헤이디</option>
       <option value="유키">유키</option>
+      <option value="현지님">현지님</option>
     </select>
     <label>상태</label>
     <select id="ad-status">
@@ -624,7 +625,7 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
     <select id="ev-member">
       <option value="jini">지니</option><option value="eden">이든</option>
       <option value="jamie">제이미</option><option value="cherish">체리시</option>
-      <option value="new">헤이디</option>
+      <option value="new">헤이디</option><option value="hyunji">현지님</option>
       <option value="team">팀 전체</option>
     </select>
     <label>채널</label>
@@ -664,6 +665,7 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
       <option value="체리시">체리시</option>
       <option value="헤이디">헤이디</option>
       <option value="유키">유키</option>
+      <option value="현지님">현지님</option>
     </select>
     <label>🎬 편집/업로드 담당자 <span style="font-weight:400;color:#999">(선택하면 편집 기간 입력 가능)</span></label>
     <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;padding:10px;background:#f8f8f8;border:1px solid #e0e0e0;border-radius:7px">
@@ -716,8 +718,17 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:8px">
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:400;cursor:pointer;min-width:80px"><input type="checkbox" class="up-member-cb" value="현지님" style="width:auto;margin:0" onchange="toggleMemberDates(this)"> 현지님</label>
+        <div id="dates-현지님" style="display:none;flex:1;gap:6px;align-items:center">
+          <input type="date" id="es-현지님" style="flex:1;font-size:11px;padding:4px 6px;border:1px solid #d0d0d0;border-radius:5px;outline:none">
+          <span style="font-size:11px;color:#888">~</span>
+          <input type="date" id="ee-현지님" style="flex:1;font-size:11px;padding:4px 6px;border:1px solid #d0d0d0;border-radius:5px;outline:none">
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
         <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:400;cursor:pointer;min-width:80px"><input type="checkbox" class="up-member-cb" value="외주" style="width:auto;margin:0" onchange="toggleMemberDates(this)"> 외주</label>
         <div id="dates-외주" style="display:none;flex:1;gap:6px;align-items:center">
+          <input type="text" id="mn-외주" placeholder="외주 담당자 이름" style="width:110px;flex-shrink:0;font-size:11px;padding:4px 7px;border:1px solid #d0d0d0;border-radius:5px;outline:none">
           <input type="date" id="es-외주" style="flex:1;font-size:11px;padding:4px 6px;border:1px solid #d0d0d0;border-radius:5px;outline:none">
           <span style="font-size:11px;color:#888">~</span>
           <input type="date" id="ee-외주" style="flex:1;font-size:11px;padding:4px 6px;border:1px solid #d0d0d0;border-radius:5px;outline:none">
@@ -726,6 +737,7 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
       <div style="display:flex;align-items:center;gap:8px">
         <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:400;cursor:pointer;min-width:80px"><input type="checkbox" class="up-member-cb" value="미정" style="width:auto;margin:0" onchange="toggleMemberDates(this)"> 미정</label>
         <div id="dates-미정" style="display:none;flex:1;gap:6px;align-items:center">
+          <input type="text" id="mn-미정" placeholder="메모 (선택)" style="width:110px;flex-shrink:0;font-size:11px;padding:4px 7px;border:1px solid #d0d0d0;border-radius:5px;outline:none">
           <input type="date" id="es-미정" style="flex:1;font-size:11px;padding:4px 6px;border:1px solid #d0d0d0;border-radius:5px;outline:none">
           <span style="font-size:11px;color:#888">~</span>
           <input type="date" id="ee-미정" style="flex:1;font-size:11px;padding:4px 6px;border:1px solid #d0d0d0;border-radius:5px;outline:none">
@@ -868,6 +880,7 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
       <label style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:400;cursor:pointer"><input type="checkbox" class="hw-member-cb" value="제이미" style="width:auto;margin:0"> 제이미</label>
       <label style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:400;cursor:pointer"><input type="checkbox" class="hw-member-cb" value="체리시" style="width:auto;margin:0"> 체리시</label>
       <label style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:400;cursor:pointer"><input type="checkbox" class="hw-member-cb" value="헤이디" style="width:auto;margin:0"> 헤이디</label>
+      <label style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:400;cursor:pointer"><input type="checkbox" class="hw-member-cb" value="현지님" style="width:auto;margin:0"> 현지님</label>
       <label style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:400;cursor:pointer"><input type="checkbox" class="hw-member-cb" value="팀 전체" style="width:auto;margin:0"> 팀 전체</label>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
@@ -933,11 +946,12 @@ const MEMBERS = {
   new:    {label:'헤이디',color:'#DBC0E8'},
   maeve:  {label:'메이브',    color:'#B2DD9E'},
   yuki:   {label:'유키',      color:'#F5C542'},
+  hyunji: {label:'현지님',    color:'#8CBFA3'},
   team:   {label:'팀 전체',   color:'#3D4D1A'}
 };
-const MEMBER_ORDER = ['jini','eden','jamie','cherish','may','new','maeve','yuki'];
+const MEMBER_ORDER = ['jini','eden','jamie','cherish','may','new','maeve','yuki','hyunji'];
 // 홈 팀원 현황에 노출할 멤버 (메이=퇴사, 유키=노출 제외 / 이름은 데이터에 유지)
-const HOME_MEMBERS = ['jini','eden','jamie','cherish','new'];
+const HOME_MEMBERS = ['jini','eden','jamie','cherish','new','hyunji'];
 const statusMap = {
   done:   {label:'업로드 완료', cls:'status-done'},
   review: {label:'검수 중',     cls:'status-review'},
@@ -1239,8 +1253,8 @@ function switchCalView(mode){
 }
 
 // ── 촬영 ──
-const SHOOT_MEMBERS = ['지니','이든','제이미','체리시','헤이디','유키','셀프캠'];
-const SHOOT_MEMBER_COLORS = {'지니':'#EA5E86','이든':'#A3C1E2','제이미':'#F76754','체리시':'#47B5A8','메이':'#FBB28B','헤이디':'#DBC0E8','유키':'#F5C542','셀프캠':'#8B7355'};
+const SHOOT_MEMBERS = ['지니','이든','제이미','체리시','헤이디','유키','현지님','셀프캠'];
+const SHOOT_MEMBER_COLORS = {'지니':'#EA5E86','이든':'#A3C1E2','제이미':'#F76754','체리시':'#47B5A8','메이':'#FBB28B','헤이디':'#DBC0E8','유키':'#F5C542','현지님':'#8CBFA3','셀프캠':'#8B7355'};
 let _shootPastOpen={somi:false,seulgi:false};
 function toggleShootPast(ch){
   _shootPastOpen[ch]=!_shootPastOpen[ch];
@@ -1496,8 +1510,8 @@ const MEETING_SECTIONS=[
   {key:'somi',  label:'소미', color:'#DB2777', bg:'#FDE8F0', badge:'badge-somi'},
   {key:'etc',   label:'💬 기타', color:'#888', bg:'#F0F0F0'},
 ];
-const MENTION_MEMBERS=['지니','이든','제이미','체리시','헤이디','유키'];
-const MEMBER_COLOR_MAP={'지니':'#EA5E86','이든':'#A3C1E2','제이미':'#F76754','체리시':'#47B5A8','메이':'#FBB28B','헤이디':'#DBC0E8','유키':'#F5C542'};
+const MENTION_MEMBERS=['지니','이든','제이미','체리시','헤이디','유키','현지님'];
+const MEMBER_COLOR_MAP={'지니':'#EA5E86','이든':'#A3C1E2','제이미':'#F76754','체리시':'#47B5A8','메이':'#FBB28B','헤이디':'#DBC0E8','유키':'#F5C542','현지님':'#8CBFA3'};
 let curMentions=[];
 
 // ── 채널 현황 ──
@@ -2256,7 +2270,7 @@ async function deleteAdFromModal(){
 
 // ── 업로드 ──
 let upMemberFilter='all', upStatusFilter='all', upTypeFilter='all';
-const UP_FILTER_MEMBERS=['지니','이든','제이미','체리시','메이','헤이디','외주','미정'];
+const UP_FILTER_MEMBERS=['지니','이든','제이미','체리시','헤이디','유키','현지님','외주','미정'];
 const UP_FILTER_STATUS=[['plan','기획'],['shoot','촬영 완료'],['edit','편집 중'],['review','검수 중'],['done','업로드 완료']];
 
 function filterUpload(f,el){
@@ -2303,7 +2317,7 @@ function renderUploadWorkloadSummary(){
   const el=document.getElementById('upload-workload-summary');
   if(!el) return;
 
-  const MEMBERS=['지니','이든','제이미','체리시','메이','헤이디','외주','미정'];
+  const MEMBERS=['지니','이든','제이미','체리시','메이','헤이디','유키','현지님','외주','미정'];
   const today=new Date();
   today.setHours(0,0,0,0);
   const weekEnd=new Date(today);
@@ -2448,7 +2462,7 @@ function renderUpload(){
       </div>
       <div style="display:flex;align-items:center;gap:8px;margin-top:5px;flex-wrap:wrap">
         ${u.plan_member?`<span style="font-size:10px;color:#7A5AA8;background:#F0EAF7;padding:1px 6px;border-radius:4px">📝 ${u.plan_member}</span>`:''}
-        <span style="font-size:10px;color:var(--color-text-secondary)">${u.member}</span>
+        <span style="font-size:10px;color:var(--color-text-secondary)">${fmtMembers(u)}</span>
         <span style="font-size:10px;color:var(--color-text-secondary)">↑ ${u.date}</span>
         ${hasEditDates?`<span style="font-size:10px;color:${sColor};font-weight:500">✂ ${u.edit_start||'?'}~${u.edit_end||'?'}</span>`:''}
       </div>
@@ -2549,7 +2563,7 @@ function renderMemberWorkboard(){
   if(!el) return;
   const parseDate=s=>s?new Date(s+'T00:00:00'):null;
   const today=new Date(); today.setHours(0,0,0,0);
-  const WB_MEMBERS=['지니','이든','제이미','체리시','메이','헤이디','유키'];
+  const WB_MEMBERS=['지니','이든','제이미','체리시','메이','헤이디','유키','현지님','외주'];
 
   const wb={};
   WB_MEMBERS.forEach(m=>wb[m]={now:[],next:[],plan:0});
@@ -2564,7 +2578,8 @@ function renderMemberWorkboard(){
       const ps=schedules.find(x=>x.member_name===m);
       const es=parseDate(ps?.edit_start), ee=parseDate(ps?.edit_end);
       const isNow=es&&ee&&es<=today&&ee>=today;
-      const item={title:u.title,status:u.status,date:u.date};
+      const nm=(u.member_notes||{})[m];
+      const item={title:u.title+(nm?` <span style="font-size:10px;background:#F1EFE8;color:#5F5E5A;padding:0 5px;border-radius:3px">${nm}</span>`:''),status:u.status,date:u.date};
       if(isNow) wb[m].now.push(item); else wb[m].next.push(item);
     });
   });
@@ -2598,6 +2613,7 @@ function renderMemberWorkboard(){
     const planCnt=wb[m].plan;
     const isOver=totalNow>=2;
     const empty=totalNow===0&&totalNext===0&&planCnt===0;
+    if(m==='외주'&&empty) return; // 외주 건이 없으면 줄 숨김
     const dateStr=[nowItem?shortDate(nowItem.date):null,nextItem?shortDate(nextItem.date):null].filter(Boolean).join('<br>')||'—';
 
     html+=`<div style="display:grid;grid-template-columns:64px 1fr 1fr 60px 74px 76px;gap:10px;align-items:center;padding:11px 10px;border-bottom:0.5px solid #eee;${isOver?'background:#FFF9F0':''}">
@@ -3127,12 +3143,19 @@ function openAddEvent(){
 }
 function toggleRepeatUntil(){document.getElementById('ev-repeat-until-wrap').style.display=document.getElementById('ev-repeat').value==='none'?'none':'block';}
 
+// 담당자 표시: 외주/미정 옆에 입력한 이름·메모를 작은 태그로
+function fmtMembers(u){
+  const notes=u.member_notes||{};
+  return (u.member||'').split(',').map(s=>s.trim()).filter(Boolean).map(m=>
+    notes[m]?`${m} <span style="background:#F1EFE8;color:#5F5E5A;padding:0 5px;border-radius:3px">${notes[m]}</span>`:m
+  ).join(', ');
+}
 function toggleMemberDates(cb){
   const datesDiv=document.getElementById('dates-'+cb.value);
   if(datesDiv) datesDiv.style.display=cb.checked?'flex':'none';
 }
 
-const UPLOAD_MEMBERS=['지니','이든','제이미','체리시','메이','헤이디','외주','미정'];
+const UPLOAD_MEMBERS=['지니','이든','제이미','체리시','메이','헤이디','유키','현지님','외주','미정'];
 
 function openAddUpload(){
   document.getElementById('up-modal-title').textContent='업로드 일정 추가';
@@ -3148,6 +3171,7 @@ function openAddUpload(){
     const ee=document.getElementById('ee-'+cb.value);
     if(es)es.value=''; if(ee)ee.value='';
   });
+  ['외주','미정'].forEach(k=>{const el=document.getElementById('mn-'+k); if(el) el.value='';});
   document.getElementById('up-date').value='';
   document.getElementById('up-status').value='plan';
   document.getElementById('up-savebon').checked=false;
@@ -3194,6 +3218,8 @@ function openEditUpload(id){
     if(es) es.value=sched?.edit_start||'';
     if(ee) ee.value=sched?.edit_end||'';
   });
+  const notes=u.member_notes||{};
+  ['외주','미정'].forEach(k=>{const el=document.getElementById('mn-'+k); if(el) el.value=notes[k]||'';});
   document.getElementById('up-date').value=u.date;
   document.getElementById('up-status').value=u.status;
   document.getElementById('up-savebon').checked=!!u.savebon;
@@ -3316,7 +3342,8 @@ async function saveUpload(){
     status:document.getElementById('up-status').value,
     savebon:document.getElementById('up-savebon').checked,
     video_type:document.querySelector('input[name="up-type"]:checked')?.value||'long',
-    plan_member:document.getElementById('up-plan-member').value||''
+    plan_member:document.getElementById('up-plan-member').value||'',
+    member_notes:(()=>{const n={};['외주','미정'].forEach(k=>{const v=(document.getElementById('mn-'+k)?.value||'').trim(); if(v&&checked.includes(k)) n[k]=v;}); return n;})()
   };
   let error, uploadId=id;
   if(id){
@@ -3476,7 +3503,7 @@ function unlockApp(){
 
 // ── 팀장 전용 통계 ──
 let adminRange='month';
-const ADMIN_MEMBERS=['지니','이든','제이미','체리시','메이','헤이디','유키'];
+const ADMIN_MEMBERS=['지니','이든','제이미','체리시','메이','헤이디','유키','현지님'];
 
 function openAdminView(){
   document.getElementById('admin-view').style.display='block';
