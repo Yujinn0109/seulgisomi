@@ -467,7 +467,7 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
       <option value="체리시">체리시</option>
       <option value="헤이디">헤이디</option>
       <option value="유키">유키</option>
-      <option value="현지님">현지님</option>
+      <option value="리지">리지</option>
     </select>
     <label>상태</label>
     <select id="ad-status">
@@ -625,7 +625,7 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
     <select id="ev-member">
       <option value="jini">지니</option><option value="eden">이든</option>
       <option value="jamie">제이미</option><option value="cherish">체리시</option>
-      <option value="new">헤이디</option><option value="hyunji">현지님</option>
+      <option value="new">헤이디</option><option value="hyunji">리지</option>
       <option value="team">팀 전체</option>
     </select>
     <label>채널</label>
@@ -665,7 +665,7 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
       <option value="체리시">체리시</option>
       <option value="헤이디">헤이디</option>
       <option value="유키">유키</option>
-      <option value="현지님">현지님</option>
+      <option value="리지">리지</option>
     </select>
     <label>🎬 편집/업로드 담당자 <span style="font-weight:400;color:#999">(선택하면 편집 기간 입력 가능)</span></label>
     <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;padding:10px;background:#f8f8f8;border:1px solid #e0e0e0;border-radius:7px">
@@ -718,11 +718,11 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:8px">
-        <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:400;cursor:pointer;min-width:80px"><input type="checkbox" class="up-member-cb" value="현지님" style="width:auto;margin:0" onchange="toggleMemberDates(this)"> 현지님</label>
-        <div id="dates-현지님" style="display:none;flex:1;gap:6px;align-items:center">
-          <input type="date" id="es-현지님" style="flex:1;font-size:11px;padding:4px 6px;border:1px solid #d0d0d0;border-radius:5px;outline:none">
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:400;cursor:pointer;min-width:80px"><input type="checkbox" class="up-member-cb" value="리지" style="width:auto;margin:0" onchange="toggleMemberDates(this)"> 리지</label>
+        <div id="dates-리지" style="display:none;flex:1;gap:6px;align-items:center">
+          <input type="date" id="es-리지" style="flex:1;font-size:11px;padding:4px 6px;border:1px solid #d0d0d0;border-radius:5px;outline:none">
           <span style="font-size:11px;color:#888">~</span>
-          <input type="date" id="ee-현지님" style="flex:1;font-size:11px;padding:4px 6px;border:1px solid #d0d0d0;border-radius:5px;outline:none">
+          <input type="date" id="ee-리지" style="flex:1;font-size:11px;padding:4px 6px;border:1px solid #d0d0d0;border-radius:5px;outline:none">
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:8px">
@@ -880,7 +880,7 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
       <label style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:400;cursor:pointer"><input type="checkbox" class="hw-member-cb" value="제이미" style="width:auto;margin:0"> 제이미</label>
       <label style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:400;cursor:pointer"><input type="checkbox" class="hw-member-cb" value="체리시" style="width:auto;margin:0"> 체리시</label>
       <label style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:400;cursor:pointer"><input type="checkbox" class="hw-member-cb" value="헤이디" style="width:auto;margin:0"> 헤이디</label>
-      <label style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:400;cursor:pointer"><input type="checkbox" class="hw-member-cb" value="현지님" style="width:auto;margin:0"> 현지님</label>
+      <label style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:400;cursor:pointer"><input type="checkbox" class="hw-member-cb" value="리지" style="width:auto;margin:0"> 리지</label>
       <label style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:400;cursor:pointer"><input type="checkbox" class="hw-member-cb" value="팀 전체" style="width:auto;margin:0"> 팀 전체</label>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
@@ -946,7 +946,7 @@ const MEMBERS = {
   new:    {label:'헤이디',color:'#DBC0E8'},
   maeve:  {label:'메이브',    color:'#B2DD9E'},
   yuki:   {label:'유키',      color:'#F5C542'},
-  hyunji: {label:'현지님',    color:'#8CBFA3'},
+  hyunji: {label:'리지',    color:'#8CBFA3'},
   team:   {label:'팀 전체',   color:'#3D4D1A'}
 };
 const MEMBER_ORDER = ['jini','eden','jamie','cherish','may','new','maeve','yuki','hyunji'];
@@ -1253,8 +1253,8 @@ function switchCalView(mode){
 }
 
 // ── 촬영 ──
-const SHOOT_MEMBERS = ['지니','이든','제이미','체리시','헤이디','유키','현지님','셀프캠'];
-const SHOOT_MEMBER_COLORS = {'지니':'#EA5E86','이든':'#A3C1E2','제이미':'#F76754','체리시':'#47B5A8','메이':'#FBB28B','헤이디':'#DBC0E8','유키':'#F5C542','현지님':'#8CBFA3','셀프캠':'#8B7355'};
+const SHOOT_MEMBERS = ['지니','이든','제이미','체리시','헤이디','유키','리지','셀프캠'];
+const SHOOT_MEMBER_COLORS = {'지니':'#EA5E86','이든':'#A3C1E2','제이미':'#F76754','체리시':'#47B5A8','메이':'#FBB28B','헤이디':'#DBC0E8','유키':'#F5C542','리지':'#8CBFA3','셀프캠':'#8B7355'};
 let _shootPastOpen={somi:false,seulgi:false};
 function toggleShootPast(ch){
   _shootPastOpen[ch]=!_shootPastOpen[ch];
@@ -1510,8 +1510,8 @@ const MEETING_SECTIONS=[
   {key:'somi',  label:'소미', color:'#DB2777', bg:'#FDE8F0', badge:'badge-somi'},
   {key:'etc',   label:'💬 기타', color:'#888', bg:'#F0F0F0'},
 ];
-const MENTION_MEMBERS=['지니','이든','제이미','체리시','헤이디','유키','현지님'];
-const MEMBER_COLOR_MAP={'지니':'#EA5E86','이든':'#A3C1E2','제이미':'#F76754','체리시':'#47B5A8','메이':'#FBB28B','헤이디':'#DBC0E8','유키':'#F5C542','현지님':'#8CBFA3'};
+const MENTION_MEMBERS=['지니','이든','제이미','체리시','헤이디','유키','리지'];
+const MEMBER_COLOR_MAP={'지니':'#EA5E86','이든':'#A3C1E2','제이미':'#F76754','체리시':'#47B5A8','메이':'#FBB28B','헤이디':'#DBC0E8','유키':'#F5C542','리지':'#8CBFA3'};
 let curMentions=[];
 
 // ── 채널 현황 ──
@@ -2270,7 +2270,7 @@ async function deleteAdFromModal(){
 
 // ── 업로드 ──
 let upMemberFilter='all', upStatusFilter='all', upTypeFilter='all';
-const UP_FILTER_MEMBERS=['지니','이든','제이미','체리시','헤이디','유키','현지님','외주','미정'];
+const UP_FILTER_MEMBERS=['지니','이든','제이미','체리시','헤이디','유키','리지','외주','미정'];
 const UP_FILTER_STATUS=[['plan','기획'],['shoot','촬영 완료'],['edit','편집 중'],['review','검수 중'],['done','업로드 완료']];
 
 function filterUpload(f,el){
@@ -2317,7 +2317,7 @@ function renderUploadWorkloadSummary(){
   const el=document.getElementById('upload-workload-summary');
   if(!el) return;
 
-  const MEMBERS=['지니','이든','제이미','체리시','메이','헤이디','유키','현지님','외주','미정'];
+  const MEMBERS=['지니','이든','제이미','체리시','메이','헤이디','유키','리지','외주','미정'];
   const today=new Date();
   today.setHours(0,0,0,0);
   const weekEnd=new Date(today);
@@ -2563,7 +2563,7 @@ function renderMemberWorkboard(){
   if(!el) return;
   const parseDate=s=>s?new Date(s+'T00:00:00'):null;
   const today=new Date(); today.setHours(0,0,0,0);
-  const WB_MEMBERS=['지니','이든','제이미','체리시','메이','헤이디','유키','현지님','외주'];
+  const WB_MEMBERS=['지니','이든','제이미','체리시','메이','헤이디','유키','리지','외주'];
 
   const wb={};
   WB_MEMBERS.forEach(m=>wb[m]={now:[],next:[],plan:0});
@@ -3155,7 +3155,7 @@ function toggleMemberDates(cb){
   if(datesDiv) datesDiv.style.display=cb.checked?'flex':'none';
 }
 
-const UPLOAD_MEMBERS=['지니','이든','제이미','체리시','메이','헤이디','유키','현지님','외주','미정'];
+const UPLOAD_MEMBERS=['지니','이든','제이미','체리시','메이','헤이디','유키','리지','외주','미정'];
 
 function openAddUpload(){
   document.getElementById('up-modal-title').textContent='업로드 일정 추가';
@@ -3503,7 +3503,7 @@ function unlockApp(){
 
 // ── 팀장 전용 통계 ──
 let adminRange='month';
-const ADMIN_MEMBERS=['지니','이든','제이미','체리시','메이','헤이디','유키','현지님'];
+const ADMIN_MEMBERS=['지니','이든','제이미','체리시','메이','헤이디','유키','리지'];
 
 function openAdminView(){
   document.getElementById('admin-view').style.display='block';
