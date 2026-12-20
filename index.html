@@ -133,6 +133,75 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
 .mt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
 @media(max-width:720px){.mt-grid{grid-template-columns:1fr}}
 .mt-box a{color:inherit!important}
+.mob-only{display:none!important}
+/* ── 모바일 보강 (≤768px, 데스크톱 영향 없음) ── */
+@media (max-width:768px){
+  .mob-only{display:inline-flex!important}
+  /* 상단 고정 헤더 + 칩 내비 */
+  .sidebar{position:sticky!important;top:0;z-index:60;display:block!important;padding:10px 0 8px!important;overflow:visible!important;background:var(--color-background-primary)}
+  .sidebar-logo{display:flex;align-items:baseline;gap:8px;padding:0 16px 8px!important;margin:0!important}
+  .sidebar-logo h1{font-size:15px;font-weight:600}
+  .sidebar-logo p{margin:0}
+  .nav-list{display:flex;gap:6px;overflow-x:auto;padding:0 12px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;mask-image:linear-gradient(90deg,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .nav-list::-webkit-scrollbar{display:none}
+  .nav-list .nav-item{display:inline-flex!important;flex-shrink:0;white-space:nowrap;gap:5px;padding:6px 12px!important;font-size:12.5px!important;border:0.5px solid var(--color-border-tertiary)!important;border-radius:999px;background:var(--color-background-primary);scroll-snap-align:start}
+  .nav-list .nav-item i{font-size:15px}
+  .nav-list .nav-item.active{background:#C6DA81;color:#3D4D1A;border-color:#C6DA81!important;font-weight:600}
+  .nav-list .nav-item:last-child{margin-right:24px}
+  /* 페이지 헤더 줄바꿈 */
+  .pg-head,.page > div[style*="justify-content:space-between"]:first-child{flex-wrap:wrap;gap:8px}
+  .pg-head > span{width:100%;order:3}
+  .page-title{font-size:17px}
+  /* iOS 입력 확대 방지 */
+  input,select,textarea,[contenteditable]{font-size:16px!important}
+  /* 호버 전용 버튼 → 항상 보이기 */
+  .resource-actions,.it-actions,[id^="kpi-pencil-"]{opacity:1!important}
+  /* 채널 2열 → 1열 */
+  .ch-split{grid-template-columns:1fr!important}
+  .mt-months{grid-template-columns:repeat(2,1fr)!important}
+  /* 촬영 통계 컴팩트 */
+  #shoot-stats{gap:6px!important}
+  #shoot-stats > div{padding:10px!important;min-width:0}
+  #shoot-stats > div > div:first-child{font-size:10px!important;line-height:1.3}
+  #shoot-stats div[style*="align-items:baseline"]{flex-direction:column;align-items:flex-start!important;gap:0!important}
+  #shoot-stats span[style*="font-size:22px"]{font-size:19px!important}
+  #shoot-stats span[style*="font-size:12px"]{font-size:10.5px!important}
+  /* 업로드 필터 */
+  #page-upload div[style*="width:1px;background"]{display:none}
+  /* 업로드 주차 행: 날짜 헤더 + 1열 카드 */
+  .up-week-head{display:none!important}
+  .up-week-row{grid-template-columns:1fr!important;gap:6px!important;margin-bottom:16px!important}
+  .up-week-date{padding:0 0 4px!important;border-bottom:1px solid var(--color-border-tertiary);font-size:12px!important}
+  .up-week-date br{display:none}
+  .up-week-date span{margin-left:6px;font-size:10.5px!important}
+  .up-week-cell.is-empty{display:none!important}
+  .up-week-cell{position:relative;padding-left:40px}
+  .up-week-cell::before{position:absolute;left:0;top:8px;font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px}
+  .up-week-cell[data-ch="somi"]::before{content:'소미';background:#FDE8F0;color:#DB2777}
+  .up-week-cell[data-ch="seulgi"]::before{content:'슬기';background:#FFF8E1;color:#B45309}
+  /* 담당자 업무판: 표 → 카드 */
+  #member-workboard > div{padding:14px!important}
+  .wb-head{display:none!important}
+  .wb-row{grid-template-columns:34px 1fr 1fr 1fr!important;grid-template-areas:"av now now now" "av next next next" "av plan date load";gap:4px 10px!important;align-items:start!important;padding:12px 4px!important}
+  .wb-av{grid-area:av}.wb-av span{width:30px!important;height:30px!important}
+  .wb-now{grid-area:now}.wb-next{grid-area:next}
+  .wb-plan{grid-area:plan;text-align:left!important}
+  .wb-date{grid-area:date}.wb-date br{display:none}
+  .wb-load{grid-area:load}
+  .wb-now::before,.wb-next::before{content:attr(data-label);display:block;font-size:10px;color:var(--color-text-secondary);font-weight:600;margin-bottom:1px}
+  .wb-plan::before,.wb-date::before{content:attr(data-label) ' ';font-size:10px;color:var(--color-text-secondary)}
+  .wb-plan,.wb-date,.wb-load{font-size:11px!important;padding-top:4px;border-top:0.5px dashed #eee}
+  .wb-load br{display:none}.wb-load br + span{margin-left:4px}.wb-dup{display:none}
+  /* 캘린더 */
+  .cal-tools{flex-wrap:wrap;gap:6px!important}
+  #gcal-iframe{height:560px!important}
+  /* 모달 하단 시트 느낌 */
+  .modal-overlay{align-items:flex-end!important}
+  .modal{border-radius:16px 16px 0 0!important;max-height:88vh!important;width:100vw!important;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}
+  .modal-btns{position:sticky;bottom:-16px;background:#fff;padding:10px 0 4px;margin-bottom:-4px}
+  .toast{left:16px;right:16px;bottom:16px;text-align:center}
+}
+
 .mt-box .it-actions button{color:inherit!important;opacity:.7}
 </style>
 </head>
@@ -177,6 +246,7 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
 <div class="layout">
 <aside class="sidebar">
   <div class="sidebar-logo" onclick="onLogoClick()" style="cursor:pointer"><h1>슬기소미팀</h1><p>슬기 &amp; 소미</p></div>
+  <nav class="nav-list">
   <div class="nav-item active" onclick="showPage('home',this)"><i class="ti ti-home"></i> 홈</div>
   <div class="nav-item" onclick="showPage('channel',this)"><i class="ti ti-chart-line"></i> 채널 현황</div>
   <div class="nav-item" onclick="showPage('calendar',this)"><i class="ti ti-calendar"></i> 캘린더</div>
@@ -186,6 +256,7 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
   <div class="nav-item" onclick="showPage('ad',this)"><i class="ti ti-speakerphone"></i> 광고</div>
   <div class="nav-item" onclick="showPage('resource',this)"><i class="ti ti-folder"></i> 리소스 허브</div>
   <div class="nav-item" onclick="showPage('notice',this)"><i class="ti ti-bell"></i> 공지 게시판</div>
+  </nav>
 </aside>
 
 <main class="main">
@@ -277,11 +348,12 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
 
 <!-- CALENDAR -->
 <div id="page-calendar" class="page">
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+  <div class="pg-head" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
     <h2 class="page-title" style="margin:0">캘린더</h2>
-    <div style="display:flex;gap:8px">
+    <div class="cal-tools" style="display:flex;gap:8px">
       <button class="btn btn-sm" onclick="switchCalView('month')" id="cal-btn-month" style="background:#C6DA81;color:#3D4D1A;border-color:#C6DA81">월간</button>
       <button class="btn btn-sm" onclick="switchCalView('week')" id="cal-btn-week">주간</button>
+      <button class="btn btn-sm mob-only" onclick="switchCalView('agenda')" id="cal-btn-agenda">목록</button>
       <a href="https://calendar.google.com" target="_blank" class="btn btn-sm" style="text-decoration:none"><i class="ti ti-external-link"></i> 구글 캘린더 열기</a>
       <button class="btn btn-primary" onclick="openAddEvent()"><i class="ti ti-plus"></i> 일정 추가</button>
     </div>
@@ -299,7 +371,7 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
 
 <!-- UPLOAD -->
 <div id="page-upload" class="page">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+  <div class="pg-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
     <h2 class="page-title" style="margin:0">업로드 스케줄</h2>
     <div style="display:flex;gap:8px;align-items:center">
       <div style="display:flex;gap:6px">
@@ -334,7 +406,7 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
   <!-- 주차별 정렬 리스트 (소미 | 슬기 같은 시점끼리) -->
   <div style="margin-bottom:24px">
     <!-- 헤더 -->
-    <div style="display:grid;grid-template-columns:76px 1fr 1fr;gap:10px;margin-bottom:10px;position:sticky;top:0">
+    <div class="up-week-head" style="display:grid;grid-template-columns:76px 1fr 1fr;gap:10px;margin-bottom:10px;position:sticky;top:0">
       <div></div>
       <div><span class="badge badge-somi" style="font-size:12px;padding:3px 10px">소미</span></div>
       <div><span class="badge badge-seulgi" style="font-size:12px;padding:3px 10px">슬기</span></div>
@@ -348,12 +420,12 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
 
 <!-- SHOOT -->
 <div id="page-shoot" class="page">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+  <div class="pg-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
     <h2 class="page-title" style="margin:0">🎬 촬영</h2>
     <span style="font-size:11px;color:var(--color-text-secondary)">영상 카드를 클릭해 촬영 정보를 입력하세요</span>
   </div>
   <div id="shoot-stats" style="display:flex;gap:12px;margin-bottom:20px"></div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+  <div class="ch-split" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
     <!-- 소미 -->
     <div>
       <div style="margin-bottom:10px"><span class="badge badge-somi" style="font-size:12px;padding:3px 10px">소미</span></div>
@@ -422,7 +494,7 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
     <h2 class="page-title" style="margin:0">광고</h2>
     <button class="btn btn-primary" onclick="openAddAd()"><i class="ti ti-plus"></i> 광고 추가</button>
   </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+  <div class="ch-split" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
     <!-- 소미 -->
     <div>
       <div style="margin-bottom:10px"><span class="badge badge-somi" style="font-size:12px;padding:3px 10px">소미</span></div>
@@ -466,7 +538,6 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
       <option value="제이미">제이미</option>
       <option value="체리시">체리시</option>
       <option value="헤이디">헤이디</option>
-      <option value="유키">유키</option>
       <option value="리지">리지</option>
     </select>
     <label>상태</label>
@@ -507,7 +578,7 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
         <button class="btn btn-sm" onclick="changeMeetingYear(1)"><i class="ti ti-chevron-right"></i></button>
       </div>
     </div>
-    <div id="meeting-months-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px"></div>
+    <div id="meeting-months-grid" class="mt-months" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px"></div>
   </div>
 
   <!-- 상세 뷰 -->
@@ -664,7 +735,6 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
       <option value="제이미">제이미</option>
       <option value="체리시">체리시</option>
       <option value="헤이디">헤이디</option>
-      <option value="유키">유키</option>
       <option value="리지">리지</option>
     </select>
     <label>🎬 편집/업로드 담당자 <span style="font-weight:400;color:#999">(선택하면 편집 기간 입력 가능)</span></label>
@@ -707,14 +777,6 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
           <input type="date" id="es-헤이디" style="flex:1;font-size:11px;padding:4px 6px;border:1px solid #d0d0d0;border-radius:5px;outline:none">
           <span style="font-size:11px;color:#888">~</span>
           <input type="date" id="ee-헤이디" style="flex:1;font-size:11px;padding:4px 6px;border:1px solid #d0d0d0;border-radius:5px;outline:none">
-        </div>
-      </div>
-      <div style="display:flex;align-items:center;gap:8px">
-        <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:400;cursor:pointer;min-width:80px"><input type="checkbox" class="up-member-cb" value="유키" style="width:auto;margin:0" onchange="toggleMemberDates(this)"> 유키</label>
-        <div id="dates-유키" style="display:none;flex:1;gap:6px;align-items:center">
-          <input type="date" id="es-유키" style="flex:1;font-size:11px;padding:4px 6px;border:1px solid #d0d0d0;border-radius:5px;outline:none">
-          <span style="font-size:11px;color:#888">~</span>
-          <input type="date" id="ee-유키" style="flex:1;font-size:11px;padding:4px 6px;border:1px solid #d0d0d0;border-radius:5px;outline:none">
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:8px">
@@ -950,7 +1012,7 @@ const MEMBERS = {
   team:   {label:'팀 전체',   color:'#3D4D1A'}
 };
 const MEMBER_ORDER = ['jini','eden','jamie','cherish','may','new','maeve','yuki','hyunji'];
-// 홈 팀원 현황에 노출할 멤버 (메이=퇴사, 유키=노출 제외 / 이름은 데이터에 유지)
+// 홈 팀원 현황·입력 목록에 노출할 멤버 (메이·유키=노출 제외 / 기존 데이터의 이름은 유지)
 const HOME_MEMBERS = ['jini','eden','jamie','cherish','new','hyunji'];
 const statusMap = {
   done:   {label:'업로드 완료', cls:'status-done'},
@@ -1243,17 +1305,18 @@ function renderAll(){renderUpload();renderHome();renderNotices();renderResources
 
 function switchCalView(mode){
   const base='https://calendar.google.com/calendar/embed?src=ep.zinny%40gmail.com&src=5b4e1758e3f442eb16aa8a8c4cceb0c70622185b1421e7eb138fcc121bd307da%40group.calendar.google.com&src=dce5a03ba7bf72f94b36d42862b5bfbae156cb000322e1e02fa4846f76ada0cd%40group.calendar.google.com&src=38140e2be6d125a8518d2c88c8dd825ad06d98b583d94a2d443904f5578a5467%40group.calendar.google.com&src=f40fcd9811932b103020d0ed567189ace37c4cf4960c87ad4131df6d73572e41%40group.calendar.google.com&src=d6f45f65bdf009093bcfb7e1f6a6c37b9168c497c094ed7d12308ae141148854%40group.calendar.google.com&src=52e4367e3eba394da2fd7b0e06dd29ebe8bc5ce06d711e61cef2876cf852c7d3%40group.calendar.google.com&ctz=Asia%2FSeoul&hl=ko&showTitle=0&showNav=1&showDate=1&showPrint=0&showTabs=0&showCalendars=1&showTz=0';
-  document.getElementById('gcal-iframe').src=base+'&mode='+(mode==='week'?'WEEK':'MONTH');
-  ['month','week'].forEach(m=>{
+  document.getElementById('gcal-iframe').src=base+'&mode='+(mode==='week'?'WEEK':mode==='agenda'?'AGENDA':'MONTH');
+  ['month','week','agenda'].forEach(m=>{
     const b=document.getElementById('cal-btn-'+m);
+    if(!b) return;
     b.style.background=m===mode?'#C6DA81':'';
-    b.style.color=m===mode?'#fff':'';
+    if(b) b.style.color=m===mode?'#3D4D1A':'';
     b.style.borderColor=m===mode?'#C6DA81':'';
   });
 }
 
 // ── 촬영 ──
-const SHOOT_MEMBERS = ['지니','이든','제이미','체리시','헤이디','유키','리지','셀프캠'];
+const SHOOT_MEMBERS = ['지니','이든','제이미','체리시','헤이디','리지','셀프캠'];
 const SHOOT_MEMBER_COLORS = {'지니':'#EA5E86','이든':'#A3C1E2','제이미':'#F76754','체리시':'#47B5A8','메이':'#FBB28B','헤이디':'#DBC0E8','유키':'#F5C542','리지':'#8CBFA3','셀프캠':'#8B7355'};
 let _shootPastOpen={somi:false,seulgi:false};
 function toggleShootPast(ch){
@@ -1441,7 +1504,9 @@ function openShootModal(uploadId){
 
 async function saveShoot(){
   const uploadId=document.getElementById('sh-upload-id').value;
-  const checked=[...document.querySelectorAll('.sh-member-cb:checked')].map(cb=>cb.value);
+  const shCbVals=[...document.querySelectorAll('.sh-member-cb')].map(cb=>cb.value);
+  const shHidden=((shootData.find(s=>s.upload_id===uploadId)||{}).members||'').split(',').map(s=>s.trim()).filter(m=>m&&!shCbVals.includes(m));
+  const checked=[...[...document.querySelectorAll('.sh-member-cb:checked')].map(cb=>cb.value),...shHidden];
   const team=document.getElementById('sh-team-input').value.trim();
   const memo=document.getElementById('sh-memo-input').value.trim();
   const shootType=document.querySelector('input[name="sh-self"]:checked')?.value||'team';
@@ -1510,7 +1575,7 @@ const MEETING_SECTIONS=[
   {key:'somi',  label:'소미', color:'#DB2777', bg:'#FDE8F0', badge:'badge-somi'},
   {key:'etc',   label:'💬 기타', color:'#888', bg:'#F0F0F0'},
 ];
-const MENTION_MEMBERS=['지니','이든','제이미','체리시','헤이디','유키','리지'];
+const MENTION_MEMBERS=['지니','이든','제이미','체리시','헤이디','리지'];
 const MEMBER_COLOR_MAP={'지니':'#EA5E86','이든':'#A3C1E2','제이미':'#F76754','체리시':'#47B5A8','메이':'#FBB28B','헤이디':'#DBC0E8','유키':'#F5C542','리지':'#8CBFA3'};
 let curMentions=[];
 
@@ -2167,7 +2232,7 @@ function renderAd(){
     </div>`;
   }).join('');
 
-  kpiWrap.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">${kpiHtml}</div>`;
+  kpiWrap.innerHTML=`<div class="ch-split" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">${kpiHtml}</div>`;
 }
 
 function toggleAd(bodyId,icId){
@@ -2270,7 +2335,7 @@ async function deleteAdFromModal(){
 
 // ── 업로드 ──
 let upMemberFilter='all', upStatusFilter='all', upTypeFilter='all';
-const UP_FILTER_MEMBERS=['지니','이든','제이미','체리시','헤이디','유키','리지','외주','미정'];
+const UP_FILTER_MEMBERS=['지니','이든','제이미','체리시','헤이디','리지','외주','미정'];
 const UP_FILTER_STATUS=[['plan','기획'],['shoot','촬영 완료'],['edit','편집 중'],['review','검수 중'],['done','업로드 완료']];
 
 function filterUpload(f,el){
@@ -2317,7 +2382,7 @@ function renderUploadWorkloadSummary(){
   const el=document.getElementById('upload-workload-summary');
   if(!el) return;
 
-  const MEMBERS=['지니','이든','제이미','체리시','메이','헤이디','유키','리지','외주','미정'];
+  const MEMBERS=['지니','이든','제이미','체리시','헤이디','리지','외주','미정'];
   const today=new Date();
   today.setHours(0,0,0,0);
   const weekEnd=new Date(today);
@@ -2539,15 +2604,15 @@ function renderUpload(){
 // 주차 행 하나 생성 (날짜축 | 소미 | 슬기)
 function weekRow(wkKey, somiItems, seulgiItems, weekLabel, makeCard, isPast){
   const lbl=weekLabel(wkKey);
-  const emptyCell=`<div style="font-size:10px;color:#ccc;padding:12px;text-align:center;border:1px dashed var(--color-border-tertiary);border-radius:var(--border-radius-md)">—</div>`;
+  const emptyCell=`<div class="up-empty" style="font-size:10px;color:#ccc;padding:12px;text-align:center;border:1px dashed var(--color-border-tertiary);border-radius:var(--border-radius-md)">—</div>`;
   const somiHtml=somiItems.length?somiItems.map(makeCard).join(''):emptyCell;
   const seulgiHtml=seulgiItems.length?seulgiItems.map(makeCard).join(''):emptyCell;
-  return `<div style="display:grid;grid-template-columns:76px 1fr 1fr;gap:10px;margin-bottom:10px;align-items:start;${isPast?'opacity:.75':''}">
-    <div style="font-size:11px;font-weight:600;color:var(--color-text-secondary);padding-top:9px;line-height:1.4">
+  return `<div class="up-week-row" style="display:grid;grid-template-columns:76px 1fr 1fr;gap:10px;margin-bottom:10px;align-items:start;${isPast?'opacity:.75':''}">
+    <div class="up-week-date" style="font-size:11px;font-weight:600;color:var(--color-text-secondary);padding-top:9px;line-height:1.4">
       ${lbl.main}<br><span style="font-size:9px;color:#aaa;font-weight:400">${lbl.sub}</span>
     </div>
-    <div style="display:flex;flex-direction:column;gap:6px">${somiHtml}</div>
-    <div style="display:flex;flex-direction:column;gap:6px">${seulgiHtml}</div>
+    <div class="up-week-cell${somiItems.length?'':' is-empty'}" data-ch="somi" style="display:flex;flex-direction:column;gap:6px">${somiHtml}</div>
+    <div class="up-week-cell${seulgiItems.length?'':' is-empty'}" data-ch="seulgi" style="display:flex;flex-direction:column;gap:6px">${seulgiHtml}</div>
   </div>`;
 }
 
@@ -2563,7 +2628,7 @@ function renderMemberWorkboard(){
   if(!el) return;
   const parseDate=s=>s?new Date(s+'T00:00:00'):null;
   const today=new Date(); today.setHours(0,0,0,0);
-  const WB_MEMBERS=['지니','이든','제이미','체리시','메이','헤이디','유키','리지','외주'];
+  const WB_MEMBERS=['지니','이든','제이미','체리시','헤이디','리지','외주'];
 
   const wb={};
   WB_MEMBERS.forEach(m=>wb[m]={now:[],next:[],plan:0});
@@ -2601,7 +2666,7 @@ function renderMemberWorkboard(){
       <div style="font-size:11px;color:var(--color-text-secondary)">${today.getMonth()+1}/${today.getDate()} 기준</div>
     </div>
     <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:14px">🔴 지금 편집 중 · 🟡 다음 예정 · 📝 구성안 담당 (완료 항목 제외, 구성안은 전체)</div>
-    <div style="display:grid;grid-template-columns:64px 1fr 1fr 60px 74px 76px;gap:10px;padding:0 10px 8px;font-size:10px;color:var(--color-text-secondary);font-weight:600;border-bottom:1.5px solid var(--color-border-tertiary)">
+    <div class="wb-head" style="display:grid;grid-template-columns:64px 1fr 1fr 60px 74px 76px;gap:10px;padding:0 10px 8px;font-size:10px;color:var(--color-text-secondary);font-weight:600;border-bottom:1.5px solid var(--color-border-tertiary)">
       <div>담당</div><div>🔴 지금 작업</div><div>🟡 다음 작업</div><div style="text-align:center">📝 구성안</div><div>📅 업로드</div><div style="text-align:right">업무량</div>
     </div>`;
 
@@ -2614,15 +2679,15 @@ function renderMemberWorkboard(){
     const isOver=totalNow>=2;
     const empty=totalNow===0&&totalNext===0&&planCnt===0;
     if(m==='외주'&&empty) return; // 외주 건이 없으면 줄 숨김
-    const dateStr=[nowItem?shortDate(nowItem.date):null,nextItem?shortDate(nextItem.date):null].filter(Boolean).join('<br>')||'—';
+    const dateStr=[nowItem?shortDate(nowItem.date):null,nextItem?shortDate(nextItem.date):null].filter(Boolean).join('<br><span class="mob-only">&nbsp;·&nbsp;</span>')||'—';
 
-    html+=`<div style="display:grid;grid-template-columns:64px 1fr 1fr 60px 74px 76px;gap:10px;align-items:center;padding:11px 10px;border-bottom:0.5px solid #eee;${isOver?'background:#FFF9F0':''}">
-      <div><span style="width:30px;height:30px;border-radius:50%;background:${color};color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600">${m.length>2?m.slice(0,2):m}</span></div>
-      <div>${nowItem?`${statusTag(nowItem.status)} <span style="font-size:12px">${nowItem.title}</span>${isOver?' <span style="font-size:10px">⚠️</span>':''}${totalNow>1?` <span style="font-size:9px;color:#D14343">+${totalNow-1}</span>`:''}`:(empty?`<span style="font-size:12px;color:#ccc">배정된 업무 없음</span>`:`<span style="font-size:12px;color:#ccc">—</span>`)}</div>
-      <div>${nextItem?`${statusTag(nextItem.status)} <span style="font-size:12px;color:#666">${nextItem.title}</span>${totalNext>1?` <span style="font-size:9px;color:#999">+${totalNext-1}</span>`:''}`:`<span style="font-size:12px;color:#ccc">—</span>`}</div>
-      <div style="text-align:center">${planCnt?`<span style="font-size:12px;font-weight:600;color:#7A5AA8">${planCnt}</span>`:`<span style="font-size:12px;color:#ccc">0</span>`}</div>
-      <div style="font-size:11px;color:var(--color-text-secondary)">${dateStr}</div>
-      <div style="text-align:right;font-size:11px">${empty?`<span style="color:#bbb">총 0</span>`:`<b style="color:${totalNow?'#D14343':'#333'}">진행 ${totalNow}</b><br><span style="color:#999">예정 ${totalNext}${planCnt?` · 📝${planCnt}`:''}</span>`}</div>
+    html+=`<div class="wb-row" style="display:grid;grid-template-columns:64px 1fr 1fr 60px 74px 76px;gap:10px;align-items:center;padding:11px 10px;border-bottom:0.5px solid #eee;${isOver?'background:#FFF9F0':''}">
+      <div class="wb-av"><span style="width:30px;height:30px;border-radius:50%;background:${color};color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600">${m.length>2?m.slice(0,2):m}</span></div>
+      <div class="wb-now" data-label="🔴 지금">${nowItem?`${statusTag(nowItem.status)} <span style="font-size:12px">${nowItem.title}</span>${isOver?' <span style="font-size:10px">⚠️</span>':''}${totalNow>1?` <span style="font-size:9px;color:#D14343">+${totalNow-1}</span>`:''}`:(empty?`<span style="font-size:12px;color:#ccc">배정된 업무 없음</span>`:`<span style="font-size:12px;color:#ccc">—</span>`)}</div>
+      <div class="wb-next" data-label="🟡 다음">${nextItem?`${statusTag(nextItem.status)} <span style="font-size:12px;color:#666">${nextItem.title}</span>${totalNext>1?` <span style="font-size:9px;color:#999">+${totalNext-1}</span>`:''}`:`<span style="font-size:12px;color:#ccc">—</span>`}</div>
+      <div class="wb-plan" data-label="📝 구성안" style="text-align:center">${planCnt?`<span style="font-size:12px;font-weight:600;color:#7A5AA8">${planCnt}</span>`:`<span style="font-size:12px;color:#ccc">0</span>`}</div>
+      <div class="wb-date" data-label="📅" style="font-size:11px;color:var(--color-text-secondary)">${dateStr}</div>
+      <div class="wb-load" style="text-align:right;font-size:11px">${empty?`<span style="color:#bbb">총 0</span>`:`<b style="color:${totalNow?'#D14343':'#333'}">진행 ${totalNow}</b><br><span style="color:#999">예정 ${totalNext}${planCnt?`<span class="wb-dup"> · 📝${planCnt}</span>`:''}</span>`}</div>
     </div>`;
   });
 
@@ -3103,6 +3168,12 @@ function showPage(name,el){
       if(n.getAttribute('onclick')?.includes(`'${name}'`)) n.classList.add('active');
     });
   }
+  if(name==='calendar'&&window.innerWidth<=768&&!window._calMobInit){window._calMobInit=true;switchCalView('agenda');}
+  if(window.innerWidth<=768){
+    const act=document.querySelector('.nav-item.active');
+    if(act) try{act.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}catch(e){}
+    window.scrollTo(0,0);
+  }
   // 회의 페이지는 진입 시 현재 월/주차 상세로 바로 열기
   if(name==='meeting'&&!_meetingNavBySearch){
     const now=new Date();
@@ -3155,7 +3226,7 @@ function toggleMemberDates(cb){
   if(datesDiv) datesDiv.style.display=cb.checked?'flex':'none';
 }
 
-const UPLOAD_MEMBERS=['지니','이든','제이미','체리시','메이','헤이디','유키','리지','외주','미정'];
+const UPLOAD_MEMBERS=['지니','이든','제이미','체리시','헤이디','리지','외주','미정'];
 
 function openAddUpload(){
   document.getElementById('up-modal-title').textContent='업로드 일정 추가';
@@ -3335,10 +3406,14 @@ async function saveUpload(){
   const date=document.getElementById('up-date').value;
   if(!title||!date){showToast('제목과 날짜를 입력해주세요');return;}
   const checked=[...document.querySelectorAll('.up-member-cb:checked')].map(cb=>cb.value);
-  if(!checked.length){showToast('담당자를 1명 이상 선택해주세요');return;}
+  // 목록에서 숨긴 멤버(메이·유키 등)가 기존에 지정돼 있었다면 그대로 유지
+  const origU=id?uploadData.find(u=>u.id===id):null;
+  const cbVals=[...document.querySelectorAll('.up-member-cb')].map(cb=>cb.value);
+  const hiddenMembers=origU?(origU.member||'').split(',').map(s=>s.trim()).filter(m=>m&&!cbVals.includes(m)):[];
+  if(!checked.length&&!hiddenMembers.length){showToast('담당자를 1명 이상 선택해주세요');return;}
   const payload={
     channel:document.getElementById('up-channel').value,
-    title, member:checked.join(', '), date,
+    title, member:[...checked,...hiddenMembers].join(', '), date,
     status:document.getElementById('up-status').value,
     savebon:document.getElementById('up-savebon').checked,
     video_type:document.querySelector('input[name="up-type"]:checked')?.value||'long',
@@ -3363,6 +3438,10 @@ async function saveUpload(){
       edit_start:document.getElementById('es-'+name)?.value||null,
       edit_end:document.getElementById('ee-'+name)?.value||null
     })).filter(r=>r.edit_start||r.edit_end);
+    // 숨긴 멤버의 기존 편집 기간도 유지
+    (memberSchedulesData[uploadId]||[]).filter(s=>hiddenMembers.includes(s.member_name)).forEach(s=>{
+      schedRows.push({upload_id:uploadId,member_name:s.member_name,edit_start:s.edit_start,edit_end:s.edit_end});
+    });
     if(schedRows.length) await db.from('upload_member_schedules').insert(schedRows);
   }
 
