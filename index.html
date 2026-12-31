@@ -807,6 +807,8 @@ h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,
       </div>
     </div>
     <label>예정 업로드일</label><input type="date" id="up-date">
+    <label for="up-memo">🗒 메모 <span style="font-weight:400;color:#999">(선택)</span></label>
+    <textarea id="up-memo" style="height:84px;resize:vertical" placeholder="예: 가편 1차 1/5&#10;가편 2차 1/8&#10;최종본 1/10"></textarea>
     <label>상태</label>
     <select id="up-status">
       <option value="plan">기획</option>
@@ -2531,6 +2533,7 @@ function renderUpload(){
         <span style="font-size:10px;color:var(--color-text-secondary)">↑ ${u.date}</span>
         ${hasEditDates?`<span style="font-size:10px;color:${sColor};font-weight:500">✂ ${u.edit_start||'?'}~${u.edit_end||'?'}</span>`:''}
       </div>
+      ${getUploadMemo(u)?`<div style="margin-top:7px;padding:6px 8px;background:var(--color-background-secondary);border-radius:6px;font-size:11px;line-height:1.5;color:var(--color-text-secondary);white-space:pre-wrap;overflow-wrap:anywhere">${escapeHtml(getUploadMemo(u))}</div>`:''}
     </div>`;
   };
 
@@ -3226,6 +3229,11 @@ function toggleMemberDates(cb){
   if(datesDiv) datesDiv.style.display=cb.checked?'flex':'none';
 }
 
+// 업로드 메모: uploads.member_notes(JSON)의 '_memo' 키에 저장 (담당자 이름과 겹치지 않는 키)
+const UPLOAD_MEMO_KEY='_memo';
+const getUploadMemo=u=>(u.member_notes||{})[UPLOAD_MEMO_KEY]||'';
+const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
 const UPLOAD_MEMBERS=['지니','이든','제이미','체리시','헤이디','리지','외주','미정'];
 
 function openAddUpload(){
@@ -3244,6 +3252,7 @@ function openAddUpload(){
   });
   ['외주','미정'].forEach(k=>{const el=document.getElementById('mn-'+k); if(el) el.value='';});
   document.getElementById('up-date').value='';
+  document.getElementById('up-memo').value='';
   document.getElementById('up-status').value='plan';
   document.getElementById('up-savebon').checked=false;
   document.querySelector('input[name="up-type"][value="long"]').checked=true;
@@ -3292,6 +3301,7 @@ function openEditUpload(id){
   const notes=u.member_notes||{};
   ['외주','미정'].forEach(k=>{const el=document.getElementById('mn-'+k); if(el) el.value=notes[k]||'';});
   document.getElementById('up-date').value=u.date;
+  document.getElementById('up-memo').value=getUploadMemo(u);
   document.getElementById('up-status').value=u.status;
   document.getElementById('up-savebon').checked=!!u.savebon;
   const vt=u.video_type||'long';
@@ -3418,7 +3428,7 @@ async function saveUpload(){
     savebon:document.getElementById('up-savebon').checked,
     video_type:document.querySelector('input[name="up-type"]:checked')?.value||'long',
     plan_member:document.getElementById('up-plan-member').value||'',
-    member_notes:(()=>{const n={};['외주','미정'].forEach(k=>{const v=(document.getElementById('mn-'+k)?.value||'').trim(); if(v&&checked.includes(k)) n[k]=v;}); return n;})()
+    member_notes:(()=>{const n={};['외주','미정'].forEach(k=>{const v=(document.getElementById('mn-'+k)?.value||'').trim(); if(v&&checked.includes(k)) n[k]=v;}); const memo=document.getElementById('up-memo').value.trim(); if(memo) n[UPLOAD_MEMO_KEY]=memo; return n;})()
   };
   let error, uploadId=id;
   if(id){
