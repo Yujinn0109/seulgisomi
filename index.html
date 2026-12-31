@@ -2532,8 +2532,8 @@ function renderUpload(){
         <span style="font-size:10px;color:var(--color-text-secondary)">${fmtMembers(u)}</span>
         <span style="font-size:10px;color:var(--color-text-secondary)">↑ ${u.date}</span>
         ${hasEditDates?`<span style="font-size:10px;color:${sColor};font-weight:500">✂ ${u.edit_start||'?'}~${u.edit_end||'?'}</span>`:''}
+        ${getUploadMemo(u)?`<span style="font-size:10px;background:#EEEDFE;color:#3D4D1A;padding:1px 6px;border-radius:4px;font-weight:500">메모+1</span>`:''}
       </div>
-      ${getUploadMemo(u)?`<div style="margin-top:7px;padding:6px 8px;background:var(--color-background-secondary);border-radius:6px;font-size:11px;line-height:1.5;color:var(--color-text-secondary);white-space:pre-wrap;overflow-wrap:anywhere">${escapeHtml(getUploadMemo(u))}</div>`:''}
     </div>`;
   };
 
@@ -3232,7 +3232,6 @@ function toggleMemberDates(cb){
 // 업로드 메모: uploads.member_notes(JSON)의 '_memo' 키에 저장 (담당자 이름과 겹치지 않는 키)
 const UPLOAD_MEMO_KEY='_memo';
 const getUploadMemo=u=>(u.member_notes||{})[UPLOAD_MEMO_KEY]||'';
-const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const UPLOAD_MEMBERS=['지니','이든','제이미','체리시','헤이디','리지','외주','미정'];
 
